@@ -19,8 +19,8 @@ import argparse, csv, random
 from collections import Counter, defaultdict
 
 GENRES = [  # （ジャンル名, タグに含まれていれば当てはまる文字列）
+    ("GTA", ["Grand Theft Auto"]),  # GTA を FPS より先に（「GTA5 の FPS 視点」の動画が FPS に入らないように）
     ("FPS", ["Call of Duty", "Battlefield", "First-person shooter"]),
-    ("GTA", ["Grand Theft Auto"]),
     ("格闘", ["Fighting game", "Dragon Ball", "Street Fighter", "Smash"]),
     ("ストラテジー", ["Strategy video game", "Clash of Clans"]),
     ("ポケモン", ["Pokémon"]),
