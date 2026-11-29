@@ -13,7 +13,8 @@ assign_sets.py ― 人手評価の動画を、ジャンルごとに「調整用�
   ・ジャンルはタグから決める（下の GENRES。上から順に、最初に当てはまったもの）
   ・maybe_not_play=1（PV など）は使わない
   ・同じチャンネルの動画は、必ず同じ側（調整用か評価用のどちらか）に入れる（似た動画で評価して甘くならないように）
-  ・評価用はジャンルごとに --eval_per_genre 本くらい（チャンネル単位なので少し多くなることがある）。残りは調整用
+  ・評価用はジャンルごとに --eval_per_genre 本まで。チャンネルの動画を全部入れても枠を超えないときだけ評価用に入れる
+    （1つのチャンネルが評価用を占めないように。動画の多いチャンネルは調整用になる）。残りは調整用
 """
 import argparse, csv, random
 from collections import Counter, defaultdict
@@ -60,8 +61,10 @@ def main():
         names = sorted(ch for ch in chans if ch not in side_of)
         rng.shuffle(names)
         for ch in names:
-            side_of[ch] = "eval" if n_eval < args.eval_per_genre else "tune"
-            if side_of[ch] == "eval":
+            # 評価用に入れるのは、そのチャンネルの動画を全部入れても枠を超えないときだけ（動画の多いチャンネルは調整用へ）
+            fits = n_eval + len(chans[ch]) <= args.eval_per_genre
+            side_of[ch] = "eval" if fits else "tune"
+            if fits:
                 n_eval += len(chans[ch])
         for ch, v in chans.items():
             for r in v:
